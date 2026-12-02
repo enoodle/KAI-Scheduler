@@ -1,0 +1,1 @@
+Documentation-only commits still qualify for weekly patch preparation.
