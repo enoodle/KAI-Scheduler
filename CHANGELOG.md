@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.19.2] - 2026-12-03
+
+### Fixed
+- Operator liveness and readiness probes now use the port from operator.probeBindAddress instead of always 8081 [#2822](https://github.com/kai-scheduler/KAI-Scheduler/issues/2822) [Re1lya](https://github.com/Re1lya)
+
 ## [v0.19.1] - 2026-12-01
 
 ### Added
