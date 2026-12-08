@@ -1,6 +1,7 @@
 # Copyright 2025 NVIDIA CORPORATION
 # SPDX-License-Identifier: Apache-2.0
 
+# Fork fixture: the PR changes no benchmark code.
 name: Performance Benchmarks
 
 on:
