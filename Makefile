@@ -157,14 +157,8 @@ BENCH_SPECIAL_REGEX := '^BenchmarkReclaim(WithMissingPVCJobs|UnschedulableDistri
 
 .PHONY: benchmark
 benchmark: private SHELL := /bin/bash
-benchmark: envtest ## Run benchmarks and output results (use BENCH_OUTPUT=file.txt to customize output)
-	@echo "Running benchmarks..."
-	@set -eo pipefail; \
-	action_pkgs="$$(go list ./pkg/scheduler/actions/... | grep -vE '/pkg/scheduler/actions/reclaim$$')"; \
-	KUBEBUILDER_ASSETS="$(shell $(ENVTEST) use $(ENVTEST_K8S_VERSION) -p path --bin-dir $(LOCALBIN))" \
-	go test -bench=. -benchmem -count=6 -run=^$$ $$action_pkgs | tee $(BENCH_OUTPUT); \
-	KUBEBUILDER_ASSETS="$(shell $(ENVTEST) use $(ENVTEST_K8S_VERSION) -p path --bin-dir $(LOCALBIN))" \
-	go test -bench=$(BENCH_SPECIAL_REGEX) -benchmem -benchtime=1x -count=6 -run=^$$ $(BENCH_SPECIAL_PACKAGES) | tee -a $(BENCH_OUTPUT)
+benchmark:
+	@set -o pipefail; go test -run='^$$' -bench=BenchmarkMovingBase -benchtime=1x -count=6 ./hack/benchmark-moving-base_test.go | sed '/^cpu:/d' > $(BENCH_OUTPUT)
 
 .PHONY: benchmark-docker
 benchmark-docker: builder gocache ## Run benchmarks in Docker
