@@ -10,6 +10,6 @@ import (
 
 func BenchmarkMovingBase(b *testing.B) {
 	for b.Loop() {
-		time.Sleep(20 * time.Millisecond)
+		time.Sleep(2 * time.Millisecond)
 	}
 }
