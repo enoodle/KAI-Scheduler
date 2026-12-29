@@ -1,6 +1,0 @@
-kind: Fixed
-body: |-
-  Return a reconcile error instead of panicking when Config prometheus.storageSize is invalid
-custom:
-  Author: "dttung2905"
-  Issue: "3093"
