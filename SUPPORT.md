@@ -20,7 +20,8 @@ The following versions are currently supported.
 
 | Version | Type | Release Date | End of Support | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **v0.22** | **LTS** | Dec 2026 | Dec 2027 | **Active** |
+| **v0.24** | **LTS** | Dec 2026 | Dec 2027 | **Active** |
+| **v0.22** | **LTS** | Dec 2026 | Dec 2027 | **Maintenance** |
 | **v0.19** | Standard | Nov 2026 | *Until v0.22* | **End of Life** |
 | **v0.18** | **LTS** | Sep 2026 | Sep 2027 | **Maintenance** |
 | **v0.17** | Standard | Aug 2026 | *Until v0.18* | **End of Life** |

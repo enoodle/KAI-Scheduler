@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.24.0] - 2026-12-29
+
+### Added
+- Add an optional PodDisruptionBudget for the podgroup-controller (`podgroupcontroller.podDisruptionBudget`, off by default). [#3011](https://github.com/kai-scheduler/KAI-Scheduler/issues/3011) [sandeepvijayarao09](https://github.com/sandeepvijayarao09)
+- Add scheduler histograms for the scheduling cycle, session open/close, plugin and action durations so percentiles can be computed (the existing millisecond gauges are kept) [#2617](https://github.com/kai-scheduler/KAI-Scheduler/issues/2617) [NopeCharon](https://github.com/NopeCharon)
+
+### Performance
+- NodeLocalGreedy skips nodes that cannot host a pending task once their victims are evicted, as MultiNodeGang does [#2826](https://github.com/kai-scheduler/KAI-Scheduler/issues/2826) [sam-huang1223](https://github.com/sam-huang1223)
+
+### Fixed
+- Keep pending DRA claim reservations consistent across speculative eviction and rollback. [#2663](https://github.com/kai-scheduler/KAI-Scheduler/issues/2663) [davidLif](https://github.com/davidLif)
+- Return a reconcile error instead of panicking when Config prometheus.storageSize is invalid [#3093](https://github.com/kai-scheduler/KAI-Scheduler/issues/3093) [dttung2905](https://github.com/dttung2905)
+- Pods with equal non-integer task-priority labels now fall back to creation time and UID ordering [#3097](https://github.com/kai-scheduler/KAI-Scheduler/issues/3097) [ducnt3](https://github.com/ducnt3)
+
 ## [v0.22.0] - 2026-12-22
 
 ### Added
